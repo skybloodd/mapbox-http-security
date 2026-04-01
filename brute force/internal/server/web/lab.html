@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brute Force Demo</title>
+    <link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">РўРµРјР° 8</p>
+                <h1>Brute Force: РІСЂР°Р·Р»РёРІС–СЃС‚СЊ, Р°С‚Р°РєР° С‚Р° Р·Р°С…РёСЃС‚</h1>
+                <p class="hero__text">
+                    Р¦РµР№ СЃС‚РµРЅРґ РґРµРјРѕРЅСЃС‚СЂСѓС” СЂС–Р·РЅРёС†СЋ РјС–Р¶ Р»РѕРіС–РЅРѕРј Р±РµР· Р·Р°С…РёСЃС‚Сѓ
+                    С‚Р° Р»РѕРіС–РЅРѕРј Р· РѕР±РјРµР¶РµРЅРЅСЏРј СЃРїСЂРѕР±, Р·Р°С‚СЂРёРјРєРѕСЋ С– С‚РёРјС‡Р°СЃРѕРІРёРј Р±Р»РѕРєСѓРІР°РЅРЅСЏРј.
+                </p>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel" aria-labelledby="health-title">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">GET endpoint</p>
+                        <h2 id="health-title">РџРµСЂРµРІС–СЂРєР° СЃРµСЂРІРµСЂР°</h2>
+                    </div>
+                    <button class="button button--secondary" id="health-button" type="button">Р’РёРєРѕРЅР°С‚Рё /health</button>
+                </div>
+
+                <div class="status-strip" id="health-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>РЎРµСЂРІРµСЂ С‰Рµ РЅРµ РїРµСЂРµРІС–СЂСЏРІСЃСЏ</span>
+                </div>
+
+                <pre id="health-response">РќР°С‚РёСЃРЅС–С‚СЊ РєРЅРѕРїРєСѓ, С‰РѕР± РїРµСЂРµРІС–СЂРёС‚Рё РґРѕСЃС‚СѓРїРЅС–СЃС‚СЊ СЃРµСЂРІРµСЂР°.</pre>
+            </section>
+
+            <section class="panel panel--grid">
+                <article class="card">
+                    <div class="card__header">
+                        <div>
+                            <p class="panel__tag">Vulnerable Flow</p>
+                            <h2>Р›РѕРіС–РЅ Р±РµР· Р·Р°С…РёСЃС‚Сѓ</h2>
+                        </div>
+                    </div>
+
+                    <form id="vulnerable-form" novalidate>
+                        <div class="form-grid">
+                            <label class="field">
+                                <span>Р›РѕРіС–РЅ</span>
+                                <input id="vulnerable-login" type="text" autocomplete="off" value="admin">
+                                <small class="field__hint">Р”Р»СЏ РґРµРјРѕРЅСЃС‚СЂР°С†С–С— Р°РєР°СѓРЅС‚ РјР°С” Р»РѕРіС–РЅ <code>admin</code>.</small>
+                                <small class="field__error" id="vulnerable-login-error"></small>
+                            </label>
+
+                            <label class="field">
+                                <span>РџР°СЂРѕР»СЊ</span>
+                                <input id="vulnerable-password" type="password" autocomplete="off" placeholder="Р’РІРµРґС–С‚СЊ РїР°СЂРѕР»СЊ">
+                                <small class="field__hint">РЎРµСЂРІРµСЂ РЅРµ РѕР±РјРµР¶СѓС” РєС–Р»СЊРєС–СЃС‚СЊ СЃРїСЂРѕР±.</small>
+                                <small class="field__error" id="vulnerable-password-error"></small>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button" id="vulnerable-submit" type="submit">РЈРІС–Р№С‚Рё</button>
+                        </div>
+                    </form>
+
+                    <div class="message-box" id="vulnerable-message" hidden></div>
+                    <pre id="vulnerable-response">РўСѓС‚ Р±СѓРґРµ РїРѕРєР°Р·Р°РЅРѕ JSON РІС–РґРїРѕРІС–РґС– РІСЂР°Р·Р»РёРІРѕРіРѕ РµРЅРґРїРѕС–РЅС‚Р°.</pre>
+                </article>
+
+                <article class="card">
+                    <div class="card__header">
+                        <div>
+                            <p class="panel__tag">Protected Flow</p>
+                            <h2>Р›РѕРіС–РЅ С–Р· Р·Р°С…РёСЃС‚РѕРј</h2>
+                        </div>
+                        <button class="button button--ghost" id="protected-reset" type="button">РЎРєРёРЅСѓС‚Рё Р±Р»РѕРєСѓРІР°РЅРЅСЏ</button>
+                    </div>
+
+                    <form id="protected-form" novalidate>
+                        <div class="form-grid">
+                            <label class="field">
+                                <span>Р›РѕРіС–РЅ</span>
+                                <input id="protected-login" type="text" autocomplete="off" value="admin">
+                                <small class="field__hint">РўРѕР№ СЃР°РјРёР№ Р°РєР°СѓРЅС‚, Р°Р»Рµ С–РЅС€Р° СЃРµСЂРІРµСЂРЅР° Р»РѕРіС–РєР°.</small>
+                                <small class="field__error" id="protected-login-error"></small>
+                            </label>
+
+                            <label class="field">
+                                <span>РџР°СЂРѕР»СЊ</span>
+                                <input id="protected-password" type="password" autocomplete="off" placeholder="Р’РІРµРґС–С‚СЊ РїР°СЂРѕР»СЊ">
+                                <small class="field__hint">РџС–СЃР»СЏ 5 РЅРµРІРґР°Р»РёС… СЃРїСЂРѕР± IP Р±Р»РѕРєСѓС”С‚СЊСЃСЏ РЅР° 45 СЃРµРєСѓРЅРґ.</small>
+                                <small class="field__error" id="protected-password-error"></small>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button" id="protected-submit" type="submit">РЈРІС–Р№С‚Рё</button>
+                        </div>
+                    </form>
+
+                    <div class="message-box" id="protected-message" hidden></div>
+
+                    <dl class="summary-list" id="protected-state">
+                        <div>
+                            <dt>РЎРїСЂРѕР± РІРёРєРѕСЂРёСЃС‚Р°РЅРѕ</dt>
+                            <dd>0</dd>
+                        </div>
+                        <div>
+                            <dt>РЎРїСЂРѕР± Р·Р°Р»РёС€РёР»РѕСЃСЊ</dt>
+                            <dd>5</dd>
+                        </div>
+                        <div>
+                            <dt>РЎС‚Р°РЅ</dt>
+                            <dd>РќРµ Р·Р°Р±Р»РѕРєРѕРІР°РЅРѕ</dd>
+                        </div>
+                        <div>
+                            <dt>Р—Р°С‚СЂРёРјРєР°</dt>
+                            <dd>1.2 СЃ</dd>
+                        </div>
+                    </dl>
+
+                    <pre id="protected-response">РўСѓС‚ Р±СѓРґРµ РїРѕРєР°Р·Р°РЅРѕ JSON РІС–РґРїРѕРІС–РґС– Р·Р°С…РёС‰РµРЅРѕРіРѕ РµРЅРґРїРѕС–РЅС‚Р°.</pre>
+                </article>
+            </section>
+
+            <section class="panel panel--grid panel--compact">
+                <article class="card">
+                    <p class="panel__tag">Attack</p>
+                    <h2>РђС‚Р°РєСѓСЋС‡Р° СЃС‚РѕСЂС–РЅРєР°</h2>
+                    <p class="card__text">
+                        Р”Р»СЏ РґРµРјРѕРЅСЃС‚СЂР°С†С–С— brute force РІС–РґРєСЂРёР№С‚Рµ РѕРєСЂРµРјСѓ СЃС‚РѕСЂС–РЅРєСѓ, СЏРєР° РїРѕСЃР»С–РґРѕРІРЅРѕ РїРµСЂРµР±РёСЂР°С” СЃРїРёСЃРѕРє РїР°СЂРѕР»С–РІ.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/attack" target="_blank" rel="noreferrer">Р’С–РґРєСЂРёС‚Рё attack page</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <p class="panel__tag">PowerShell</p>
+                    <h2>РЎРєСЂРёРїС‚ РґР»СЏ Р°С‚Р°РєРё</h2>
+                    <p class="card__text">
+                        РЈ РєРѕСЂРµРЅС– РїСЂРѕС”РєС‚Сѓ СЃС‚РІРѕСЂРµРЅРѕ С„Р°Р№Р» <code>brute-force-attack.ps1</code>.
+                        Р’С–РЅ РґРµРјРѕРЅСЃС‚СЂСѓС” РїС–РґР±С–СЂ РїР°СЂРѕР»СЏ РѕРєСЂРµРјРёРј Р·Р°РїРёС‚РѕРј Р· РєРѕРЅСЃРѕР»С–.
+                    </p>
+                    <div class="card__actions">
+                        <code>.\brute-force-attack.ps1 -Target vulnerable</code>
+                    </div>
+                </article>
+
+                <article class="card card--wide">
+                    <p class="panel__tag">РџРѕСЏСЃРЅРµРЅРЅСЏ</p>
+                    <h2>Р©Рѕ РїРѕРєР°Р·СѓС” С†РµР№ СЃС‚РµРЅРґ</h2>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h3>Р’СЂР°Р·Р»РёРІС–СЃС‚СЊ</h3>
+                            <p>РЈСЂР°Р·Р»РёРІРёР№ Р»РѕРіС–РЅ РЅРµ РјР°С” Р»С–РјС–С‚Сѓ СЃРїСЂРѕР± С– РґРѕР·РІРѕР»СЏС” РїРµСЂРµР±РёСЂР°С‚Рё РїР°СЂРѕР»СЊ Р±РµР· Р±Р»РѕРєСѓРІР°РЅРЅСЏ.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Р•РєСЃРїР»СѓР°С‚Р°С†С–СЏ</h3>
+                            <p>РђС‚Р°РєСѓСЋС‡Р° СЃС‚РѕСЂС–РЅРєР° Р°Р±Рѕ PowerShell-СЃРєСЂРёРїС‚ РЅР°РґСЃРёР»Р°СЋС‚СЊ СЃРµСЂС–СЋ POST-Р·Р°РїРёС‚С–РІ, РїРѕРєРё РЅРµ Р·РЅР°Р№РґСѓС‚СЊ РїР°СЂРѕР»СЊ.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Р—Р°С…РёСЃС‚</h3>
+                            <p>Р—Р°С…РёС‰РµРЅРёР№ Р»РѕРіС–РЅ РґРѕРґР°С” Р·Р°С‚СЂРёРјРєСѓ, Р»С–С‡РёР»СЊРЅРёРє РЅРµРІРґР°Р»РёС… СЃРїСЂРѕР± С– С‚РёРјС‡Р°СЃРѕРІРµ Р±Р»РѕРєСѓРІР°РЅРЅСЏ РєР»С–С”РЅС‚Р°.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="/lab.js" defer></script>
+</body>
+</html>
+

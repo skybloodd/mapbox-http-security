@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Bot Client</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <h1>Клієнтська частина для Route Bot</h1>
+                <p class="hero__text">
+                    Інтерфейс для перевірки усіх ендпоінтів сервера:
+                    <code>GET /health</code> та <code>POST /route</code>.
+                </p>
+            </div>
+            <div class="hero__note">
+                <h2>Що підтримується</h2>
+                <ul>
+                    <li>адреси або координати у форматі <code>широта, довгота</code></li>
+                    <li>валідація форм без перезавантаження сторінки</li>
+                </ul>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel panel--health" aria-labelledby="health-title">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">GET endpoint</p>
+                        <h2 id="health-title">Перевірка стану сервера</h2>
+                    </div>
+                    <button class="button button--secondary" id="health-button" type="button">
+                        Виконати /health
+                    </button>
+                </div>
+
+                <div class="status-strip" id="health-status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Очікується запит</span>
+                </div>
+
+                <div class="response-grid">
+                    <article class="response-card">
+                        <h3>Відповідь</h3>
+                        <pre id="health-response">Натисніть кнопку, щоб перевірити сервер.</pre>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel panel--route" aria-labelledby="route-title">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">POST endpoint</p>
+                        <h2 id="route-title">Побудова маршруту</h2>
+                    </div>
+                </div>
+
+                <form id="route-form" novalidate>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Звідки</span>
+                            <input id="from" name="from" type="text" placeholder="Kyiv або 50.4501, 30.5234" autocomplete="off">
+                            <small class="field__hint">Обов'язково. Адреса або координати.</small>
+                            <small class="field__error" id="from-error"></small>
+                        </label>
+
+                        <label class="field">
+                            <span>Куди</span>
+                            <input id="to" name="to" type="text" placeholder="Lviv або 49.8397, 24.0297" autocomplete="off">
+                            <small class="field__hint">Обов'язково. Адреса або координати.</small>
+                            <small class="field__error" id="to-error"></small>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button" id="route-submit" type="submit">Побудувати маршрут</button>
+                        <button class="button button--ghost" id="route-reset" type="reset">Очистити</button>
+                    </div>
+                </form>
+
+                <div class="message-box" id="route-message" hidden></div>
+
+                <div class="result-grid">
+                    <article class="result-card">
+                        <h3>Основна інформація</h3>
+                        <dl class="summary-list" id="route-summary">
+                            <div>
+                                <dt>Статус</dt>
+                                <dd>Очікується відправка форми</dd>
+                            </div>
+                            <div>
+                                <dt>Відстань</dt>
+                                <dd>—</dd>
+                            </div>
+                            <div>
+                                <dt>Тривалість</dt>
+                                <dd>—</dd>
+                            </div>
+                            <div>
+                                <dt>Карта</dt>
+                                <dd>—</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Деталі точок</h3>
+                        <div class="locations-grid" id="route-locations">
+                            <div class="location-box">
+                                <h4>Звідки</h4>
+                                <p>—</p>
+                            </div>
+                            <div class="location-box">
+                                <h4>Куди</h4>
+                                <p>—</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="result-card result-card--wide">
+                        <h3>Альтернативи геокодування</h3>
+                        <div class="alternatives-grid" id="route-alternatives">
+                            <div class="alt-box">
+                                <h4>Для точки "Звідки"</h4>
+                                <p>Після успішного запиту тут з'являться варіанти.</p>
+                            </div>
+                            <div class="alt-box">
+                                <h4>Для точки "Куди"</h4>
+                                <p>Після успішного запиту тут з'являться варіанти.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="result-card result-card--wide">
+                        <h3>JSON відповіді</h3>
+                        <pre id="route-response">Тут буде показано JSON від сервера.</pre>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>

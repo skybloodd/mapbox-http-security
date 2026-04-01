@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brute Force Attack Demo</title>
+    <link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">Attack Page</p>
+                <h1>Brute force simulation</h1>
+                <p class="hero__text">
+                    Ця сторінка послідовно перебирає список паролів і демонструє,
+                    чому ендпоінт без обмежень є вразливим.
+                </p>
+            </div>
+
+            <div class="hero__note">
+                <h2>Як користуватись</h2>
+                <ul>
+                    <li>виберіть ціль: vulnerable або protected</li>
+                    <li>натисніть кнопку запуску перебору</li>
+                    <li>порівняйте результат до і після захисту</li>
+                </ul>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">Attack Console</p>
+                        <h2>Налаштування перебору</h2>
+                    </div>
+                    <a class="button button--ghost" href="/" rel="noreferrer">Повернутись до демонстрації</a>
+                </div>
+
+                <form id="attack-form" novalidate>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span>Ціль</span>
+                            <select id="attack-target">
+                                <option value="vulnerable">vulnerable</option>
+                                <option value="protected">protected</option>
+                            </select>
+                            <small class="field__hint">Уразливий логін зламається, захищений має заблокувати перебір.</small>
+                        </label>
+
+                        <label class="field">
+                            <span>Логін</span>
+                            <input id="attack-login" type="text" value="admin" autocomplete="off">
+                            <small class="field__hint">У прикладі перебирається пароль для користувача <code>admin</code>.</small>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>Список паролів</span>
+                        <textarea id="attack-passwords" rows="6">1111
+1234
+admin
+qwerty
+0000</textarea>
+                        <small class="field__hint">Один пароль на рядок. Серед них є правильний пароль для демонстрації.</small>
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="button" id="attack-start" type="submit">Запустити brute force</button>
+                        <button class="button button--ghost" id="attack-clear" type="button">Очистити лог</button>
+                    </div>
+                </form>
+
+                <div class="message-box" id="attack-message" hidden></div>
+
+                <dl class="summary-list" id="attack-summary">
+                    <div>
+                        <dt>Статус</dt>
+                        <dd>Очікує запуску</dd>
+                    </div>
+                    <div>
+                        <dt>Спроб виконано</dt>
+                        <dd>0</dd>
+                    </div>
+                    <div>
+                        <dt>Знайдений пароль</dt>
+                        <dd>—</dd>
+                    </div>
+                    <div>
+                        <dt>Результат</dt>
+                        <dd>—</dd>
+                    </div>
+                </dl>
+
+                <pre id="attack-log">Журнал атаки буде показано тут.</pre>
+            </section>
+        </main>
+    </div>
+
+    <script src="/attack.js" defer></script>
+</body>
+</html>

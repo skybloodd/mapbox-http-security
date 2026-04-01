@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Flood Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">Attack Page</p>
+                <h1>HTTP Flood simulation</h1>
+                <p class="hero__text">
+                    Сторінка багаторазово відправляє запити до вибраного сервера,
+                    щоб показати різницю між поведінкою vulnerable та protected режимів.
+                </p>
+            </div>
+
+            <div class="hero__note">
+                <h2>Що робити</h2>
+                <ul>
+                    <li>обрати ціль</li>
+                    <li>натиснути Start flood</li>
+                    <li>поспостерігати за кількістю успішних і помилкових запитів</li>
+                </ul>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">HTTP Flood</p>
+                        <h2>Налаштування атаки</h2>
+                    </div>
+                    <a class="button" href="/index.html">Повернутись до dashboard</a>
+                </div>
+
+                <div class="panel--grid">
+                    <div class="card">
+                        <h3>Параметри</h3>
+                        <label>
+                            <span>Ціль</span>
+                            <select id="attack-target">
+                                <option value="vulnerable">vulnerable :18080</option>
+                                <option value="protected">protected :18081</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Інтервал, мс</span>
+                            <input id="attack-interval" type="number" min="1" step="1" value="10">
+                        </label>
+                        <div class="button-row">
+                            <button class="button" id="attack-start" type="button">Start flood</button>
+                            <button class="button button--secondary" id="attack-stop" type="button">Stop flood</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Статистика</h3>
+                        <pre id="attack-stats">Очікується запуск атаки.</pre>
+                    </div>
+                </div>
+
+                <pre id="attack-log">Журнал атаки буде показано тут.</pre>
+            </section>
+        </main>
+    </div>
+
+    <script src="/attack.js" defer></script>
+</body>
+</html>

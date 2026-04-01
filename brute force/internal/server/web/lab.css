@@ -1,0 +1,354 @@
+:root {
+    color-scheme: light;
+    --bg: #f4efe7;
+    --panel: rgba(255, 250, 243, 0.92);
+    --panel-strong: #fffdf9;
+    --line: rgba(102, 72, 42, 0.16);
+    --text: #2d2116;
+    --muted: #6d5b49;
+    --accent: #ad5c2c;
+    --accent-dark: #86431d;
+    --success: #24613c;
+    --error: #a33a32;
+    --info: #315978;
+    --shadow: 0 22px 50px rgba(73, 43, 17, 0.12);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(255, 214, 168, 0.55), transparent 32%),
+        linear-gradient(135deg, #f7f1e8 0%, #f2e5d4 48%, #efe7dd 100%);
+    color: var(--text);
+}
+
+code,
+pre,
+input,
+button,
+select,
+textarea,
+a {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.hero,
+.panel--grid,
+.form-grid,
+.info-grid,
+.summary-list {
+    display: grid;
+    gap: 18px;
+}
+
+.hero,
+.panel--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hero__content,
+.hero__note,
+.panel,
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+.hero__content,
+.hero__note,
+.panel,
+.card {
+    padding: 24px;
+}
+
+.dashboard {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.eyebrow,
+.panel__tag {
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+p,
+pre,
+ul,
+dl {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 3vw, 3.15rem);
+    line-height: 1.06;
+}
+
+.hero__text,
+.hero__note li,
+.field__hint,
+.card__text,
+.info-box p {
+    color: var(--muted);
+}
+
+.hero__note ul {
+    padding-left: 18px;
+    margin-bottom: 0;
+}
+
+.panel {
+    display: grid;
+    gap: 18px;
+    animation: appear 220ms ease-out;
+}
+
+.panel--compact {
+    gap: 16px;
+}
+
+.card--wide {
+    grid-column: 1 / -1;
+}
+
+.panel__header,
+.card__header,
+.form-actions,
+.card__actions,
+.status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.button--secondary {
+    background: var(--info);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+    background: #274762;
+}
+
+.button--ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.button--ghost:hover,
+.button--ghost:focus-visible {
+    background: rgba(109, 91, 73, 0.08);
+}
+
+.status-strip {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid var(--line);
+}
+
+.status-strip.is-ok {
+    color: var(--success);
+    border-color: rgba(36, 97, 60, 0.25);
+}
+
+.status-strip.is-error {
+    color: var(--error);
+    border-color: rgba(163, 58, 50, 0.25);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.form-grid,
+.summary-list,
+.info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field span {
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(102, 72, 42, 0.22);
+    background: var(--panel-strong);
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: rgba(173, 92, 44, 0.8);
+    box-shadow: 0 0 0 3px rgba(173, 92, 44, 0.14);
+}
+
+.field input[aria-invalid="true"] {
+    border-color: rgba(163, 58, 50, 0.82);
+    box-shadow: 0 0 0 3px rgba(163, 58, 50, 0.14);
+}
+
+.field__hint,
+.field__error {
+    min-height: 1.1rem;
+    font-size: 0.9rem;
+}
+
+.field__error {
+    color: var(--error);
+}
+
+.message-box {
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    font-weight: 500;
+}
+
+.message-box.is-error {
+    color: var(--error);
+    background: rgba(163, 58, 50, 0.08);
+    border-color: rgba(163, 58, 50, 0.22);
+}
+
+.message-box.is-success {
+    color: var(--success);
+    background: rgba(36, 97, 60, 0.08);
+    border-color: rgba(36, 97, 60, 0.22);
+}
+
+.summary-list {
+    margin-bottom: 0;
+}
+
+.summary-list div,
+.info-box {
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.58);
+    border: 1px solid var(--line);
+}
+
+dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+pre {
+    overflow: auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: #241b14;
+    color: #f8eee1;
+    min-height: 100px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .hero,
+    .panel--grid,
+    .form-grid,
+    .summary-list,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: min(100% - 20px, 1180px);
+        padding-top: 20px;
+    }
+
+    .hero__content,
+    .hero__note,
+    .panel,
+    .card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+}

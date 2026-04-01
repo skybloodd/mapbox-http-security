@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoS Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">Тема 7</p>
+                <h1>DoS / DDoS: HTTP Flood та Slowloris</h1>
+                <p class="hero__text">
+                    Демонстрація різниці між сервером без обмежень і сервером,
+                    який використовує timeouts, concurrency limit та context timeout.
+                </p>
+            </div>
+
+        </header>
+
+        <main class="dashboard">
+            <section class="panel">
+                <div class="panel__header">
+                    <div>
+                        <p class="panel__tag">Health</p>
+                        <h2>Перевірка доступності серверів</h2>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button class="button button--secondary" data-health="vulnerable" type="button">Перевірити vulnerable</button>
+                    <button class="button button--secondary" data-health="protected" type="button">Перевірити protected</button>
+                </div>
+
+                <div class="result-grid">
+                    <article class="card">
+                        <h3>Vulnerable /health</h3>
+                        <pre id="vulnerable-health-response">Очікується запит.</pre>
+                    </article>
+                    <article class="card">
+                        <h3>Protected /health</h3>
+                        <pre id="protected-health-response">Очікується запит.</pre>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel panel--grid">
+                <article class="card">
+                    <p class="panel__tag">Manual Request</p>
+                    <h2>Уразливий сервер</h2>
+                    <p class="card__text">Один звичайний запит до сервера без будь-яких обмежень.</p>
+                    <div class="card__actions">
+                        <button class="button" data-request="vulnerable" type="button">Запит до 18080</button>
+                    </div>
+                    <pre id="vulnerable-response">Очікується ручний запит.</pre>
+                </article>
+
+                <article class="card">
+                    <p class="panel__tag">Manual Request</p>
+                    <h2>Захищений сервер</h2>
+                    <p class="card__text">Сервер із timeouts, context timeout та обмеженням одночасних обробок.</p>
+                    <div class="card__actions">
+                        <button class="button" data-request="protected" type="button">Запит до 18081</button>
+                    </div>
+                    <pre id="protected-response">Очікується ручний запит.</pre>
+                </article>
+            </section>
+
+            <section class="panel panel--grid">
+                <article class="card">
+                    <p class="panel__tag">HTTP Flood</p>
+                    <h2>Атакуюча сторінка</h2>
+                    <p class="card__text">
+                        Відкрийте окрему сторінку для масової відправки запитів.
+                        Там можна переключати ціль між vulnerable та protected.
+                    </p>
+                    <div class="card__actions">
+                        <a class="button" href="/attack.html" target="_blank" rel="noreferrer">Відкрити attack page</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <p class="panel__tag">PowerShell</p>
+                    <h2>Скрипти для демонстрації</h2>
+                    <p class="card__text">
+                        У корені проєкту є два скрипти: <code>http-flood.ps1</code> та <code>slowloris.ps1</code>.
+                    </p>
+                    <pre>.\http-flood.ps1 -Target vulnerable
+.\slowloris.ps1 -Target protected -Connections 10</pre>
+                </article>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>
